@@ -138,6 +138,24 @@ a{ color: var(--gold); }
 }
 .rail-bottom a:hover{ color: var(--gold); }
 
+.skip-link{
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--bg-card);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus{
+  top: 12px;
+}
+
 .topnav{
   display:none;
   position: sticky;
@@ -149,6 +167,8 @@ a{ color: var(--gold); }
   padding: 14px 20px;
   overflow-x: auto;
   white-space: nowrap;
+  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 92%, transparent 100%);
 }
 
 .topnav a{
@@ -355,7 +375,9 @@ footer{
 </head>
 <body>
 
-<nav class="topnav">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<nav class="topnav" aria-label="Mobile section navigation">
 <a href="#about">About</a>
 <a href="#resume">Resume</a>
 <a href="#projects">Projects</a>
@@ -373,7 +395,7 @@ footer{
     <div class="role">IT &amp; Cybersecurity</div>
   </div>
 
-  <nav class="strand-nav" id="strandNav">
+  <nav class="strand-nav" id="strandNav" aria-label="Primary section navigation">
     <a href="#about" data-target="about">About</a>
     <a href="#resume" data-target="resume">Resume</a>
     <a href="#projects" data-target="projects">Projects</a>
@@ -390,7 +412,7 @@ footer{
   </div>
 </aside>
 
-<main>
+<main id="main-content">
 
 <section class="hero" id="top">
   <p class="eyebrow">Portfolio &mdash; Ensign College, IT 497</p>
@@ -521,7 +543,7 @@ footer{
     <p style="margin-top:14px; font-size:0.85rem;"><em>References available upon request.</em></p>
   </div>
 
-  <a class="button" href="Wonder_Karomo_Resume.pdf" target="_blank">Download Resume &#8595;</a>
+  <a class="button" href="Wonder_Karomo_Resume.pdf" target="_blank" rel="noopener noreferrer">Download Resume &#8595;</a>
 </section>
 
 <section id="projects">
@@ -569,7 +591,8 @@ that guide my professional work.
 
   <a class="button"
      href="Linux_Deployment_Reflection.pdf"
-     target="_blank">
+     target="_blank"
+     rel="noopener noreferrer">
      View Project &#8599;
   </a>
 
@@ -614,7 +637,8 @@ that guide my professional work.
 
   <a class="button"
      href="Windows_Server_Administration.pdf"
-     target="_blank">
+     target="_blank"
+     rel="noopener noreferrer">
      View Project &#8599;
   </a>
 
@@ -787,3 +811,4 @@ that guide my professional work.
 
 </body>
 </html>
+
